@@ -1,0 +1,17 @@
+{
+    "name": "filament-jspreadsheet",
+    "private": true,
+    "type": "module",
+    "description": "Build pipeline for the randysetiawan/filament-jspreadsheet Filament plugin assets.",
+    "scripts": {
+        "build": "node build.js",
+        "dev": "node build.js --watch"
+    },
+    "dependencies": {
+        "jspreadsheet-ce": "^5.0.4",
+        "jsuites": "^5.13.5"
+    },
+    "devDependencies": {
+        "esbuild": "^0.25.0"
+    }
+}

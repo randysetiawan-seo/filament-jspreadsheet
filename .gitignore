@@ -1,0 +1,10 @@
+/node_modules
+/vendor
+composer.lock
+package-lock.json
+.DS_Store
+Thumbs.db
+.phpunit.result.cache
+
+# NOTE: /dist is intentionally NOT ignored. The built assets ship with the
+# package so consumers can install it with Composer alone.

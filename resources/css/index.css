@@ -1,0 +1,190 @@
+/* ------------------------------------------------------------------ *
+ * randysetiawan/filament-jspreadsheet
+ *
+ * Bundles the vendored jSpreadsheet + jSuites stylesheets and layers the
+ * Filament panel integration on top: sizing, responsive scrolling, the
+ * highlight class, and a full dark-mode treatment.
+ *
+ * jSpreadsheet and jSuites ship a light-only theme, so every surface they
+ * paint (grid, in-cell editors, dropdown popups, calendar popups) needs an
+ * explicit override under Filament's `.dark` root class.
+ *
+ * Every colour below is a CSS custom property, so a consuming app can
+ * re-theme the grid from its own stylesheet without forking this package.
+ * See the "Theming" section of the README.
+ * ------------------------------------------------------------------ */
+
+@import 'jspreadsheet-ce/dist/jspreadsheet.css';
+@import 'jsuites/dist/jsuites.css';
+
+:root {
+    --fj-font-size: 0.8rem;
+
+    /* Light theme */
+    --fj-highlight-bg: #f8fafc;          /* slate-50  */
+    --fj-header-bg: #f3f4f6;             /* gray-100  */
+    --fj-header-text: #374151;           /* gray-700  */
+    --fj-border: #e5e7eb;                /* gray-200  */
+    --fj-cell-bg: #ffffff;
+    --fj-cell-text: #111827;             /* gray-900  */
+    --fj-readonly-text: rgba(17, 24, 39, 0.45);
+    --fj-selection-bg: #dbeafe;          /* blue-100  */
+    --fj-popup-bg: #ffffff;
+    --fj-popup-text: #111827;
+    --fj-popup-hover-bg: #f3f4f6;
+}
+
+.dark {
+    --fj-highlight-bg: #0f172a;          /* slate-900 */
+    --fj-header-bg: #374151;             /* gray-700  */
+    --fj-header-text: #e5e7eb;           /* gray-200  */
+    --fj-border: #4b5563;                /* gray-600  */
+    --fj-cell-bg: #1f2937;               /* gray-800  */
+    --fj-cell-text: #f3f4f6;             /* gray-100  */
+    --fj-readonly-text: rgba(255, 255, 255, 0.45);
+    --fj-selection-bg: #1e3a5f;
+    --fj-popup-bg: #1f2937;
+    --fj-popup-text: #f3f4f6;
+    --fj-popup-hover-bg: #374151;
+}
+
+/* ============================== LAYOUT ============================== */
+
+.fj-grid .jexcel_container,
+.fj-grid .jss_container {
+    font-size: var(--fj-font-size);
+}
+
+/* Wide grids scroll inside their own card instead of overflowing the page. */
+.fj-grid .jss_container {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Columns marked with ->highlight(): system-managed / read-mostly columns. */
+.fj-grid .jss_worksheet > tbody > tr > td.fj-highlight {
+    background-color: var(--fj-highlight-bg);
+}
+
+/* ============================== THEMING ============================== */
+
+/* Column headers, the row-number column and the top-left corner. */
+.fj-grid .jss_worksheet > thead > tr > td,
+.fj-grid .jss_worksheet > tbody > tr > td:first-child,
+.fj-grid .jss_corner {
+    background-color: var(--fj-header-bg) !important;
+    color: var(--fj-header-text) !important;
+    border-color: var(--fj-border) !important;
+}
+
+/* Data cells. Inline styles from the painter override these. */
+.fj-grid .jss_worksheet > tbody > tr > td {
+    background-color: var(--fj-cell-bg);
+    color: var(--fj-cell-text);
+    border-color: var(--fj-border) !important;
+}
+
+.fj-grid .jss_worksheet > tbody > tr > td.readonly {
+    color: var(--fj-readonly-text) !important;
+}
+
+/* Selection / highlight. */
+.fj-grid .jss_worksheet > tbody > tr.selected > td:first-child {
+    background-color: var(--fj-header-bg) !important;
+}
+
+.fj-grid .jss_worksheet > tbody > tr > td.highlight {
+    background-color: var(--fj-selection-bg) !important;
+}
+
+/* In-cell editors. */
+.fj-grid .jss_worksheet > tbody > tr > td > input,
+.fj-grid .jss_worksheet > tbody > tr > td > select,
+.fj-grid .jss_worksheet > tbody > tr > td > textarea {
+    background-color: var(--fj-cell-bg);
+    color: var(--fj-cell-text);
+}
+
+/* ---- jSuites popups ------------------------------------------------ *
+ * These are appended to the cell, not to the grid wrapper, so they are
+ * scoped by `.dark` rather than by `.fj-grid`.                          */
+
+/* Dropdown popups. */
+.dark .jdropdown-container,
+.dark .jdropdown-default .jdropdown-container,
+.dark .jdropdown-content,
+.dark .jdropdown-header {
+    background-color: var(--fj-popup-bg) !important;
+    color: var(--fj-popup-text) !important;
+    border-color: var(--fj-border) !important;
+}
+
+.dark .jdropdown-item {
+    color: var(--fj-popup-text) !important;
+}
+
+.dark .jdropdown-item.jdropdown-selected,
+.dark .jdropdown-item:hover {
+    background-color: var(--fj-popup-hover-bg) !important;
+}
+
+/* Calendar popups. jSuites paints the inner table, weekday bar, day cells
+   and buttons individually, so each one needs its own override. */
+.dark .jcalendar-container,
+.dark .jcalendar-content,
+.dark .jcalendar-table > table,
+.dark .jcalendar-table > table > tbody > tr > td,
+.dark .jcalendar-weekday {
+    background-color: var(--fj-popup-bg) !important;
+    color: var(--fj-popup-text) !important;
+    border-color: var(--fj-border) !important;
+}
+
+.dark .jcalendar-header,
+.dark .jcalendar-header span,
+.dark .jcalendar-table > table > thead td {
+    color: var(--fj-header-text) !important;
+}
+
+/* The prev/next arrows are black SVGs — invert them to show on dark. */
+.dark .jcalendar-prev,
+.dark .jcalendar-next {
+    filter: invert(1) brightness(1.6);
+}
+
+.dark .jcalendar-selected {
+    background-color: var(--fj-selection-bg) !important;
+    color: #ffffff !important;
+}
+
+.dark .jcalendar-table > table > tbody > tr > td:hover {
+    background-color: var(--fj-popup-hover-bg) !important;
+}
+
+.dark .jcalendar-update,
+.dark .jcalendar-done {
+    background-color: var(--fj-popup-hover-bg) !important;
+    color: var(--fj-popup-text) !important;
+    border-color: var(--fj-border) !important;
+}
+
+/* Days from adjacent months / disabled: dim but not invisible. */
+.dark .jcalendar-disabled {
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Context menu. */
+.dark .jcontextmenu {
+    background-color: var(--fj-popup-bg) !important;
+    color: var(--fj-popup-text) !important;
+    border-color: var(--fj-border) !important;
+}
+
+.dark .jcontextmenu div a {
+    color: var(--fj-popup-text) !important;
+}
+
+.dark .jcontextmenu div:hover {
+    background-color: var(--fj-popup-hover-bg) !important;
+}
