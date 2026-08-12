@@ -10,7 +10,11 @@
         "grid",
         "excel"
     ],
-    "homepage": "https://github.com/randysetiawan/filament-jspreadsheet",
+    "homepage": "https://github.com/randysetiawan-seo/filament-jspreadsheet",
+    "support": {
+        "issues": "https://github.com/randysetiawan-seo/filament-jspreadsheet/issues",
+        "source": "https://github.com/randysetiawan-seo/filament-jspreadsheet"
+    },
     "license": "MIT",
     "authors": [
         {

@@ -31,5 +31,5 @@ First release.
 - English and Indonesian translations.
 - Verification scripts under `verification/` (97 assertions).
 
-[Unreleased]: https://github.com/randysetiawan/filament-jspreadsheet/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/randysetiawan/filament-jspreadsheet/releases/tag/v1.0.0
+[Unreleased]: https://github.com/randysetiawan-seo/filament-jspreadsheet/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/randysetiawan-seo/filament-jspreadsheet/releases/tag/v1.0.0

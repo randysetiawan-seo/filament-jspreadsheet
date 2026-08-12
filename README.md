@@ -52,8 +52,18 @@ JSpreadsheet::make('rows')
 
 ## Installation
 
+This package is **not on Packagist**, so point Composer at the repository first:
+
+```json
+{
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/randysetiawan-seo/filament-jspreadsheet" }
+    ]
+}
+```
+
 ```bash
-composer require randysetiawan/filament-jspreadsheet
+composer require randysetiawan/filament-jspreadsheet:^1.0
 php artisan filament:assets
 ```
 
@@ -63,6 +73,19 @@ bundle into `public/js/` and `public/css/`.
 
 > Re-run `php artisan filament:assets` after every `composer update`, exactly as you would for
 > Filament itself. Adding it to your `post-update-cmd` scripts is the usual way to not forget.
+
+Note that the Composer package name (`randysetiawan/…`) and the GitHub account
+(`randysetiawan-seo`) differ. That is fine: Composer reads the name out of the repository's own
+`composer.json`, so the `require` line above is correct whatever the URL is.
+
+### Updating
+
+```bash
+composer update randysetiawan/filament-jspreadsheet
+php artisan filament:assets
+```
+
+Releases are tagged `vX.Y.Z`. `^1.0` picks up new 1.x tags and stops before 2.0.
 
 ### Installing from a local path
 
